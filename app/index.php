@@ -1,10 +1,10 @@
 <?php
-// 1. กำหนดค่าการเชื่อมต่อฐานข้อมูลโดยดึงชื่อจาก .env [5]
-$host = 'Thanaphong.chuk'; // แก้ไขให้ตรงกับค่าทีอยู่ใน Docker Compose หรือ .env
-$user = 'root'; // แก้ไขให้ตรงกับค่าที่อยู่ใน Docker Compose หรือ .env
-$db   = 'test2'; // แก้ไขให้ตรงกับค่าที่อยู่ใน Docker Compose หรือ .env
+// 1. กำหนดค่าการเชื่อมต่อฐานข้อมูลให้ตรงกับ Docker Compose / .env
+$host = 'db-node';     // ชื่อ service ของ MariaDB ใน compose.yaml
+$user = 'root';        // ตรงกับ DB_USER ในไฟล์ .env
+$db   = 'test2';       // ตรงกับ DB_NAME ในไฟล์ .env
 
-// 2. กฎเหล็กด้านความปลอดภัย: อ่านรหัสผ่านจาก Docker Secret แทนการเขียนไว้ในโค้ด [7]
+// 2. อ่านรหัสผ่านจาก Docker Secret แทนการเขียนไว้ในโค้ด
 $secret_path = '/run/secrets/db_pass';
 $pass = trim(file_get_contents($secret_path));
 
